@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-Puzzle Solver</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">8-PUZZLE</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <p class="tagline">Sliding Tile Intelligence</p>
+  </header>
+
+  <main>
+    <!-- BOARDS -->
+    <section class="boards-row">
+      <div class="board-card" id="initial-card">
+        <div class="card-label">
+          <span class="label-dot"></span> INITIAL STATE
+        </div>
+        <div class="grid" id="initial-grid"></div>
+        <div class="card-actions">
+          <button class="btn btn-ghost" id="btn-shuffle">⟳ SHUFFLE</button>
+          <button class="btn btn-ghost" id="btn-reset-initial">✕ RESET</button>
+        </div>
+        <p class="hint">Click tiles adjacent to blank to move</p>
+      </div>
+
+      <div class="arrow-divider">
+        <div class="arrow-track">
+          <div class="arrow-label">SOLVE</div>
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <path d="M8 24H40M40 24L28 12M40 24L28 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="board-card" id="goal-card">
+        <div class="card-label">
+          <span class="label-dot goal"></span> GOAL STATE
+        </div>
+        <div class="grid" id="goal-grid"></div>
+        <div class="card-actions">
+          <button class="btn btn-ghost" id="btn-reset-goal">✕ RESET</button>
+        </div>
+        <p class="hint">Click tiles adjacent to blank to move</p>
+      </div>
+    </section>
+
+    <!-- CONTROLS -->
+    <section class="controls-row">
+      <div class="algo-selector">
+        <span class="selector-label">ALGORITHM</span>
+        <div class="algo-tabs">
+          <button class="algo-tab active" data-algo="bfs">BFS</button>
+          <button class="algo-tab" data-algo="dfs">DFS</button>
+          <button class="algo-tab" data-algo="astar">A★</button>
+          <button class="algo-tab" data-algo="greedy">GREEDY</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-solve">
+        <span class="btn-icon">▶</span> SOLVE
+      </button>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-row" id="stats-row" style="display:none">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-moves">—</div>
+        <div class="stat-label">MOVES</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-nodes">—</div>
+        <div class="stat-label">NODES EXPLORED</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-time">—</div>
+        <div class="stat-label">TIME (ms)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-algo">—</div>
+        <div class="stat-label">ALGORITHM</div>
+      </div>
+    </section>
+
+    <!-- SOLUTION PLAYBACK -->
+    <section class="solution-section" id="solution-section" style="display:none">
+      <div class="solution-header">
+        <h2 class="section-title">SOLUTION PATH</h2>
+        <div class="playback-controls">
+          <button class="btn btn-ghost sm" id="btn-prev">◀ PREV</button>
+          <span class="step-counter" id="step-counter">Step 0 / 0</span>
+          <button class="btn btn-ghost sm" id="btn-next">NEXT ▶</button>
+          <button class="btn btn-ghost sm" id="btn-play">⏵ PLAY</button>
+        </div>
+      </div>
+
+      <div class="solution-board-wrap">
+        <div class="grid solution-grid" id="solution-grid"></div>
+        <div class="move-indicator" id="move-indicator"></div>
+      </div>
+
+      <div class="steps-strip" id="steps-strip"></div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="info-section">
+      <h2 class="section-title">HOW IT WORKS</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">◉</div>
+          <h3>BFS</h3>
+          <p>Breadth-First Search explores all states level by level. Guarantees shortest path. Optimal but memory-heavy.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">↓</div>
+          <h3>DFS</h3>
+          <p>Depth-First Search dives deep before backtracking. Fast but not optimal — solution may be longer.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">★</div>
+          <h3>A★</h3>
+          <p>A-Star uses Manhattan Distance heuristic. Optimal and efficient — the best general-purpose solver.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">⟳</div>
+          <h3>GREEDY</h3>
+          <p>Greedy Best-First goes purely by heuristic. Very fast but not always optimal in path length.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    <p>8-Puzzle Solver · Built with ♥ · <a href="#" id="export-btn">⬇ Export Solution</a></p>
+  </footer>
+
+  <script src="puzzle.js"></script>
+</body>
+</html>
